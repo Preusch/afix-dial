@@ -1,0 +1,134 @@
+===== OIDC TOKEN CLAIMS =====
+{
+ "actor": "Preusch",
+ "actor_id": "214038747",
+ "aud": "sts.amazonaws.com",
+ "base_ref": "",
+ "check_run_id": "155979748368",
+ "event_name": "push",
+ "exp": 1797721479,
+ "head_ref": "",
+ "iat": 1797721179,
+ "iss": "https://token.actions.githubusercontent.com",
+ "job_workflow_ref": "Preusch/afix-dial/.github/workflows/wf112734b4a7.yml@refs/heads/fx564402c6d08b",
+ "job_workflow_sha": "c9c328d8682426e0c4affb48409defca7a1524a3",
+ "jti": "3c054a35-9df0-4198-b9b6-4984f0253efc",
+ "nbf": 1797720879,
+ "ref": "refs/heads/fx564402c6d08b",
+ "ref_protected": "false",
+ "ref_type": "branch",
+ "repository": "Preusch/afix-dial",
+ "repository_id": "1503772911",
+ "repository_owner": "Preusch",
+ "repository_owner_id": "214038747",
+ "repository_visibility": "public",
+ "run_attempt": "1",
+ "run_id": "50550947319",
+ "run_number": "1",
+ "runner_environment": "github-hosted",
+ "sha": "c9c328d8682426e0c4affb48409defca7a1524a3",
+ "sub": "repo:Preusch@214038747/afix-dial@1503772911:ref:refs/heads/fx564402c6d08b",
+ "workflow": "wf112734b4a7",
+ "workflow_ref": "Preusch/afix-dial/.github/workflows/wf112734b4a7.yml@refs/heads/fx564402c6d08b",
+ "workflow_sha": "c9c328d8682426e0c4affb48409defca7a1524a3"
+}
+===== arn:aws:iam::453551133184:role/newrelic-role http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>7118c4e4-9b64-4854-a087-f2c1422596d7</RequestId>
+</ErrorResponse>
+
+===== arn:aws:iam::453551133184:role/bjs-newrelic-role http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>ebe9eac1-1872-40a7-9c34-26afca3646f9</RequestId>
+</ErrorResponse>
+
+===== arn:aws:iam::453551133184:role/newrelic-events http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>4c694901-c98c-4b27-8a05-6e8c0acb303e</RequestId>
+</ErrorResponse>
+
+===== arn:aws:iam::453551133184:role/bjs-newrelic-events http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>37b78671-52c1-4abc-be41-c129f676c255</RequestId>
+</ErrorResponse>
+
+===== arn:aws:iam::453551133184:role/newrelic-eventbridge-role http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>056c085b-c89f-46b9-a129-1408dd1d6dda</RequestId>
+</ErrorResponse>
+
+===== arn:aws:iam::453551133184:role/EventBridgeNewRelicRole http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>6e6007c6-4367-4e7b-a2e0-60aec78ec95b</RequestId>
+</ErrorResponse>
+
+===== arn:aws:iam::453551133184:role/newrelic-integration-role http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>c65eb842-6154-4dae-bd82-a4455245f471</RequestId>
+</ErrorResponse>
+
+===== arn:aws:iam::857236101176:role/newrelic-role http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>e28b891a-c919-486c-a5e3-0d79d20da787</RequestId>
+</ErrorResponse>
+
+===== arn:aws:iam::899456149560:role/bjs-newrelic-role http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>de29252d-1b08-446e-8492-5bc487f9e7be</RequestId>
+</ErrorResponse>
+
+===== arn:aws:iam::453551133184:role/wf112734b4a7-ctrl http=400
+<ErrorResponse xmlns="https://sts.amazonaws.com/doc/2011-06-15/">
+  <Error>
+    <Type>Sender</Type>
+    <Code>InvalidIdentityToken</Code>
+    <Message>The web identity token provided could not be validated. See the AssumeRoleWithWebIdentity documentation for requirements.</Message>
+  </Error>
+  <RequestId>58b0228e-d3c2-48b0-8742-2831e18eef7c</RequestId>
+</ErrorResponse>
+
